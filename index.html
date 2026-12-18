@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cumple 25 de Ale · Confirma tu asistencia</title>
+<style>
+@font-face{font-family:'Caveat Brush';src:url(fonts/caveatbrush.ttf)}
+@font-face{font-family:'Caveat';src:url(fonts/caveat.ttf);font-weight:100 900}
+@font-face{font-family:'Dancing Script';src:url(fonts/dancing.ttf);font-weight:100 900}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant.ttf);font-weight:100 900}
+@font-face{font-family:'Libre Caslon Text';src:url(fonts/caslon.ttf);font-weight:100 900}
+:root{--hot:#b0173f;--ink:#4a1a28;--paper:#efe4d8;--pink:#f6d3dc}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+.wrap{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font-family:'Libre Caslon Text',Georgia,serif;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:480px;margin:0 auto;position:relative;padding:28px 20px 60px}
+.stk{position:absolute;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(3px 6px 6px rgba(60,30,40,.25));pointer-events:none;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(var(--r2,3deg))}}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.title{font-family:'Caveat Brush',cursive;color:var(--hot);font-size:68px;line-height:.92;margin:70px 0 0 18px;transform:rotate(-8deg);animation:pop .7s cubic-bezier(.34,1.56,.64,1) both}
+.title span{display:block;margin-left:60px}
+.photos{position:relative;height:330px;margin-top:26px}
+.photos img{position:absolute;bottom:0;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(4px 8px 8px rgba(60,30,40,.3))}
+.card{position:relative;background:#fffaf6;padding:38px 24px 30px;margin-top:-6px;box-shadow:4px 10px 24px rgba(60,20,30,.18);text-align:center;transform:rotate(-1deg)}
+.card::before{content:"";position:absolute;left:50%;top:-14px;width:120px;height:30px;margin-left:-60px;background:rgba(246,182,200,.85);transform:rotate(-3deg)}
+.name{font-family:'Dancing Script',cursive;font-weight:700;font-size:72px;color:var(--hot);line-height:1;margin:0}
+.age{font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:7px;font-size:24px;margin:4px 0 0}
+.rule{width:90px;height:2px;background:#f2b6c6;margin:18px auto}
+.info{font-weight:700;letter-spacing:1px;font-size:18px;line-height:1.75;margin:0}
+.cal{display:inline-block;margin-top:14px;font-family:'Caveat',cursive;font-weight:700;font-size:22px;color:var(--hot);text-decoration:underline;text-underline-offset:4px}
+.rsvp{margin-top:30px;background:#fffaf6;padding:26px 22px;box-shadow:4px 10px 24px rgba(60,20,30,.14);border-radius:4px}
+.rsvp h2{font-family:'Caveat Brush',cursive;font-weight:400;color:var(--hot);font-size:40px;margin:0 0 4px;text-align:center}
+.rsvp p.sub{font-family:'Caveat',cursive;font-weight:700;font-size:24px;line-height:1.2;text-align:center;margin:0 0 18px}
+label{display:block;text-align:center;font-size:15px;letter-spacing:1.5px;font-weight:700;margin:14px 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:17px;font-weight:400;padding:13px 14px;border:2px solid #f0c4d0;border-radius:10px;background:#fff;color:var(--ink);outline:none}
+input[type=text]:focus{border-color:var(--hot)}
+.count{display:flex;align-items:center;justify-content:center;gap:22px}
+.count button{width:60px;height:60px;border-radius:50%;border:2px solid #f0c4d0;background:#fff;color:var(--hot);font-size:30px;font-weight:700;cursor:pointer}
+.count output{font-size:34px;font-weight:700;min-width:28px;text-align:center}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hr{min-height:62px;border-radius:16px;border:2px solid #f0c4d0;background:#fff;color:var(--hot);font-family:'Libre Caslon Text',serif;font-weight:700;font-size:22px;cursor:pointer}
+.hr.on{background:#fbe3ea;border-color:var(--hot);box-shadow:inset 0 0 0 2px var(--hot)}
+.btns{display:grid;gap:12px;margin-top:22px}
+.btn{display:block;width:100%;min-height:68px;border:0;border-radius:40px;font-family:'Caveat Brush',cursive;font-size:34px;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.yes{background:var(--hot);color:#fff;box-shadow:0 6px 16px rgba(176,23,63,.3)}
+.no{background:#fff;color:var(--hot);border:2px solid #f0c4d0}
+.err{color:var(--hot);font-size:14px;min-height:20px;margin:8px 0 0}
+.foot{font-family:'Caveat',cursive;font-weight:700;font-size:19px;text-align:center;margin-top:16px;color:#7a4a58}
+@media (prefers-reduced-motion:reduce){.stk,.title{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="stk" src="st/a11.png" alt="" style="width:120px;left:-26px;top:-18px">
+  <img class="stk" src="st/b06.png" alt="" style="width:92px;right:8px;top:30px;--r2:-4deg">
+  <img class="stk" src="st/a09.png" alt="" style="width:62px;right:110px;top:10px">
+
+  <h1 class="title">Last Call,<span>Hello 25!</span></h1>
+
+  <div class="photos" aria-label="Fotos de Ale">
+    <img src="kid.png" alt="Ale de niña" style="width:150px;left:4px;transform:rotate(-5deg)">
+    <img src="ale.png" alt="Ale con Channel" style="width:290px;right:0">
+    <img class="stk" src="st/a07.png" alt="" style="width:70px;left:120px;top:10px">
+    <img class="stk" src="st/a06.png" alt="" style="width:58px;left:170px;top:70px;--r2:-5deg">
+  </div>
+
+  <section class="card">
+    <img class="stk" src="st/d00.png" alt="" style="width:76px;right:-10px;top:-30px">
+    <p class="name">Ale</p>
+    <p class="age">25 AÑOS</p>
+    <div class="rule"></div>
+    <p class="info">SÁBADO 19 DE DICIEMBRE<br><span id="hora">6:30 PM u 8:00 PM</span><br>CASA NARVÁEZ PARDO</p>
+    <a class="cal" id="cal" href="#" target="_blank" rel="noopener">Agregar a mi calendario</a>
+  </section>
+
+  <section class="rsvp">
+    <img class="stk" src="st/a05.png" alt="" style="width:64px;left:-18px;top:-22px">
+    <img class="stk" src="st/a04.png" alt="" style="width:64px;right:-14px;bottom:70px">
+    <h2>¿Vienes?</h2>
+    <p class="sub">Elige tu hora, toca un botón y se abre WhatsApp con el mensaje listo para Pao. Solo dale enviar.</p>
+    <label>¿A QUÉ HORA LLEGAS?</label>
+    <div class="hours" role="radiogroup" aria-label="Hora de llegada">
+      <button type="button" class="hr on" data-h="6:30 PM" role="radio" aria-checked="true">6:30 PM</button>
+      <button type="button" class="hr" data-h="8:00 PM" role="radio" aria-checked="false">8:00 PM</button>
+    </div>
+    <label>¿CUÁNTAS PERSONAS VAN?</label>
+    <div class="count">
+      <button type="button" id="minus" aria-label="Menos">−</button>
+      <output id="n">1</output>
+      <button type="button" id="plus" aria-label="Más">+</button>
+    </div>
+    <div class="btns">
+      <button class="btn yes" id="yes" type="button">Sí, voy</button>
+      <button class="btn no" id="no" type="button">No puedo ir</button>
+    </div>
+    <p class="foot">Te esperamos con mucho amor</p>
+  </section>
+</div>
+<script>
+const PHONE='573006451663';
+let HORA='6:30 PM';
+const cal=document.getElementById('cal');
+function setCal(){cal.href='https://calendar.google.com/calendar/render?action=TEMPLATE'
+  +'&text='+encodeURIComponent('Cumple 25 de Ale')
+  +'&dates='+(HORA==='8:00 PM'?'20261220T010000Z/20261220T050000Z':'20261219T233000Z/20261220T030000Z')
+  +'&location='+encodeURIComponent('Casa Narváez Pardo')
+  +'&details='+encodeURIComponent('Last Call, Hello 25!');}
+document.querySelectorAll('.hr').forEach(b=>b.onclick=()=>{document.querySelectorAll('.hr').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-checked','false')});b.classList.add('on');b.setAttribute('aria-checked','true');HORA=b.dataset.h;setCal()});
+setCal();
+let n=1;const out=document.getElementById('n');
+document.getElementById('minus').onclick=()=>{n=Math.max(1,n-1);out.textContent=n};
+document.getElementById('plus').onclick=()=>{n=Math.min(10,n+1);out.textContent=n};
+function send(yes){
+  const msg=yes
+    ?`¡Hola Pao! Confirmo que voy al cumple 25 de Ale el sábado 19 de diciembre a las ${HORA}. ${n===1?'Voy 1 persona.':'Vamos '+n+' personas.'}`
+    :`¡Hola Pao! Qué pena, no puedo ir al cumple 25 de Ale el 19 de diciembre. ¡Que lo disfruten mucho!`;
+  location.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
+}
+document.getElementById('yes').onclick=()=>send(true);
+document.getElementById('no').onclick=()=>send(false);
+</script>
+</body>
+</html>

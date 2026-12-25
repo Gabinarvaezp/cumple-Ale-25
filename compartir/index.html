@@ -9,13 +9,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
-:root{--pine:#2f4a32;--bg:#f7f1e8;--ink:#33191f;--soft:#86666c;--line:#e6d6cf;--red:#ad2038;--pink:#f3c4ca}
+:root{--gold:#c69a45;--pine:#2f4a32;--bg:#f7f1e8;--ink:#33191f;--soft:#86666c;--line:#e6d6cf;--red:#ad2038;--pink:#f3c4ca}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23c69a45' opacity='.13'%3E%3Ccircle cx='14' cy='20' r='1.6'/%3E%3Ccircle cx='78' cy='9' r='1.1'/%3E%3Ccircle cx='52' cy='64' r='1.4'/%3E%3Ccircle cx='104' cy='88' r='1.7'/%3E%3Ccircle cx='24' cy='100' r='1.1'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #d9a84a;outline-offset:2px}
 .wrap{max-width:520px;margin:0 auto;padding:0 22px 60px}
 h2{font:400 26px/1.1 Shrikhand,Georgia,serif;color:var(--red);margin:0 0 6px}
+.holly{display:block;width:52px;height:auto;margin:0 0 8px}
+.divider{display:flex;align-items:center;gap:12px;margin:40px 0 0}.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}.divider .holly{margin:0}
 .top svg ellipse{animation:tw 2.6s ease-in-out infinite}
 @keyframes tw{50%{opacity:.4}}
 .top svg circle.sn{animation:sn 8s linear infinite}
@@ -35,7 +37,7 @@ h2{font:400 26px/1.1 Shrikhand,Georgia,serif;color:var(--red);margin:0 0 6px}
 <body>
 
 <style>
-.top{background:var(--pine);color:#fbf3ea}
+.top{background:var(--pine);color:#fbf3ea;border-bottom:4px solid var(--gold);box-shadow:inset 0 -10px 0 -6px #b3203a}
 .top .in{max-width:520px;margin:0 auto}
 .top svg{display:block;width:100%;height:auto}
 .head{padding:22px 22px 34px;text-align:center}
@@ -65,6 +67,7 @@ h2{font:400 26px/1.1 Shrikhand,Georgia,serif;color:var(--red);margin:0 0 6px}
 </style>
 <p class="intro">El almuerzo ya está organizado. Para el compartir de la tarde, cada familia trae algo. Esto es lo que van llevando:</p>
 <section class="list" aria-label="Lo que lleva cada familia">
+  <svg class="holly" viewBox="0 0 64 28" aria-hidden="true"><path d="M30 14C24 4 12 2 4 6c4 1 5 4 4 7 3-1 6 0 7 3 2-2 5-2 7 0 1-2 4-3 8-2z" fill="#3c6b45"/><path d="M34 14c6-10 18-12 26-8-4 1-5 4-4 7-3-1-6 0-7 3-2-2-5-2-7 0-1-2-4-3-8-2z" fill="#2f5638"/><circle cx="29" cy="17" r="4.2" fill="#b3203a"/><circle cx="36" cy="17.5" r="4.2" fill="#c42a43"/><circle cx="32.5" cy="11.5" r="4" fill="#a31b33"/><circle cx="31.5" cy="10.3" r="1.1" fill="#fff" opacity=".55"/></svg>
   <h2>Quién trae qué</h2>
   <div id="list"></div>
 </section>
@@ -82,11 +85,16 @@ input[type=text]:focus{border-color:var(--red);outline:none}
 .small{font-size:14px;color:var(--soft);margin:10px 0 0;text-align:center}
 .end{margin-top:46px;text-align:center;font-size:15px}
 .end a{color:var(--ink);font-weight:700}
-.end p{color:var(--soft);font-size:13px;margin:22px 0 0}
+.garland{display:block;width:100%;max-width:320px;margin:30px auto 0}.garland circle{animation:tw 3s ease-in-out infinite}.garland circle:nth-child(2n){animation-delay:1.4s}
+.cancel{border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:40px}
+.row{position:relative;padding-right:108px!important}
+.edit{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:1px solid var(--line);background:#fffaf4;border-radius:20px;padding:0 14px;min-height:36px;font-size:14px;font-weight:700;color:var(--red);cursor:pointer;transition:background .2s,border-color .2s}.edit:hover{border-color:var(--red)}
+.form.editing{background:#fffaf4;border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-left:-4px;margin-right:-4px;transition:background .3s}
 </style>
+<div class="divider"><svg class="holly" viewBox="0 0 64 28" aria-hidden="true"><path d="M30 14C24 4 12 2 4 6c4 1 5 4 4 7 3-1 6 0 7 3 2-2 5-2 7 0 1-2 4-3 8-2z" fill="#3c6b45"/><path d="M34 14c6-10 18-12 26-8-4 1-5 4-4 7-3-1-6 0-7 3-2-2-5-2-7 0-1-2-4-3-8-2z" fill="#2f5638"/><circle cx="29" cy="17" r="4.2" fill="#b3203a"/><circle cx="36" cy="17.5" r="4.2" fill="#c42a43"/><circle cx="32.5" cy="11.5" r="4" fill="#a31b33"/><circle cx="31.5" cy="10.3" r="1.1" fill="#fff" opacity=".55"/></svg></div>
 <section class="form reveal" id="traes">
-  <h2>¿Y ustedes qué traen?</h2>
-  <p class="lead">Escriban su familia y lo que van a traer, y le llega el mensaje a Pao por WhatsApp.</p>
+  <h2 id="fTitle">¿Y ustedes qué traen?</h2>
+  <p class="lead" id="fLead">Escriban su familia y lo que van a traer, y le llega el mensaje a Pao por WhatsApp.</p>
   <label for="fam">Familia</label>
   <input type="text" id="fam" list="fams" autocomplete="off">
   <datalist id="fams"></datalist>
@@ -94,12 +102,13 @@ input[type=text]:focus{border-color:var(--red);outline:none}
   <input type="text" id="que" autocomplete="off">
   <p class="ideas">Por si sirve: <span id="ideas"></span></p>
   <a class="send" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Avisarle a Pao por WhatsApp</a>
+  <p class="small"><button type="button" id="cancel" class="cancel" hidden>Cancelar el cambio</button></p>
   <p class="small">300 645 1663</p>
 </section>
 
 <div class="end">
   <a id="gcal" href="#" target="_blank" rel="noopener">Agregar al calendario</a>
-  <p>Navidad 2026</p>
+  <svg class="garland" viewBox="0 0 320 40" aria-hidden="true"><path d="M0 6 Q80 38 160 10 Q240 -14 320 14" stroke="#2f5638" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="2 9"/><g><circle cx="40" cy="21" r="5" fill="#b3203a"/><circle cx="100" cy="27" r="5" fill="#c69a45"/><circle cx="160" cy="11" r="5" fill="#b3203a"/><circle cx="220" cy="4" r="5" fill="#c69a45"/><circle cx="280" cy="10" r="5" fill="#b3203a"/></g></svg>
 </div>
 
 </div>
@@ -124,7 +133,7 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 function render() {
   const m = new Map();
   for (const r of rows) { if (!m.has(r.f)) m.set(r.f, []); m.get(r.f).push(r.q + (/por confirmar/i.test(r.e || '') ? ' (por confirmar)' : '')); }
-  $('list').innerHTML = m.size ? [...m].map(([f, it], i) => `<div class="row reveal${known && !known.has(f + '|' + it.join()) ? ' fresh' : ''}" style="--d:${Math.min(i, 8) * .07}s"><b>${esc(f)}</b><p>${esc(sentence(it))}</p></div>`).join('') : '<p class="intro">Todavía nadie ha dicho.</p>';
+  $('list').innerHTML = m.size ? [...m].map(([f, it], i) => `<div class="row reveal${known && !known.has(f + '|' + it.join()) ? ' fresh' : ''}" style="--d:${Math.min(i, 8) * .07}s"><b>${esc(f)}</b><p>${esc(sentence(it))}</p><button type="button" class="edit" data-f="${esc(f)}" aria-label="Cambiar lo que lleva ${esc(f)}">Cambiar</button></div>`).join('') : '<p class="intro">Todavía nadie ha dicho.</p>';
   known = new Set([...m].map(([f, it]) => f + '|' + it.join()));
   $('fams').innerHTML = [...m.keys()].map(f => `<option value="${esc(f)}">`).join('');
   document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
@@ -148,10 +157,11 @@ async function load() {
     if (data.length) { rows = data; render(); }
   } catch (e) {}
 }
+let editing = '';
 function upd() {
   const f = $('fam').value.trim(), q = $('que').value.trim(), ok = f && q;
   $('send').setAttribute('aria-disabled', ok ? 'false' : 'true');
-  $('send').href = ok ? 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(`¡Hola Pao! Para el compartir del 25, ${f} lleva: ${q}.`) : '#';
+  $('send').href = ok ? 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(editing ? `¡Hola Pao! ${f} quiere cambiar lo que lleva al compartir del 25. Ahora lleva: ${q}.` : `¡Hola Pao! Para el compartir del 25, ${f} lleva: ${q}.`) : '#';
 }
 $('ideas').innerHTML = IDEAS.map(i => `<button type="button" data-i="${esc(i)}">${esc(i)}</button>`).join('');
 $('ideas').addEventListener('click', e => {
@@ -160,6 +170,22 @@ $('ideas').addEventListener('click', e => {
   if (!cur.toLowerCase().includes(v)) q.value = cur ? cur + ', ' + v : v.charAt(0).toUpperCase() + v.slice(1);
   upd();
 });
+function setEdit(f) {
+  editing = f;
+  $('traes').classList.toggle('editing', !!f);
+  $('fTitle').textContent = f ? 'Cambiar lo de ' + f : '¿Y ustedes qué traen?';
+  $('fLead').textContent = f ? 'Escriban cómo queda ahora lo que van a traer. Pao recibe el cambio por WhatsApp y lo corrige en la lista.' : 'Escriban su familia y lo que van a traer, y le llega el mensaje a Pao por WhatsApp.';
+  $('send').textContent = f ? 'Enviarle el cambio a Pao' : 'Avisarle a Pao por WhatsApp';
+  $('cancel').hidden = !f;
+}
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('.edit'); if (!b) return;
+  const f = b.dataset.f, items = rows.filter(r => r.f === f).map(r => r.q);
+  setEdit(f); $('fam').value = f; $('que').value = sentence(items); upd();
+  $('traes').scrollIntoView({behavior: 'smooth', block: 'start'});
+  setTimeout(() => { const q = $('que'); q.focus({preventScroll: true}); q.setSelectionRange(q.value.length, q.value.length); }, 650);
+});
+$('cancel').onclick = () => { setEdit(''); $('fam').value = ''; $('que').value = ''; upd(); };
 $('fam').addEventListener('input', upd); $('que').addEventListener('input', upd);
 $('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Compartir familiar') +
   '&dates=20261225T180000Z/20261226T000000Z&location=' + encodeURIComponent('Terraza de eventos de Fercho') +

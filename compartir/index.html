@@ -86,6 +86,8 @@ input[type=text]:focus{border-color:var(--red);outline:none}
 .end{margin-top:46px;text-align:center;font-size:15px}
 .end a{color:var(--ink);font-weight:700}
 .garland{display:block;width:100%;max-width:320px;margin:30px auto 0}.garland circle{animation:tw 3s ease-in-out infinite}.garland circle:nth-child(2n){animation-delay:1.4s}
+.row.mine{background:#fdf3e3;padding-right:10px!important}.row.mine .tag{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:#8a6a2a}
+.thanks{display:none;margin-top:14px;text-align:center;font-weight:700;color:var(--pine)}.thanks.on{display:block;animation:up .5s both}
 .cancel{border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:40px}
 .row{position:relative;padding-right:108px!important}
 .edit{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:1px solid var(--line);background:#fffaf4;border-radius:20px;padding:0 14px;min-height:36px;font-size:14px;font-weight:700;color:var(--red);cursor:pointer;transition:background .2s,border-color .2s}.edit:hover{border-color:var(--red)}
@@ -102,7 +104,8 @@ input[type=text]:focus{border-color:var(--red);outline:none}
   <input type="text" id="que" autocomplete="off">
   <p class="ideas">Por si sirve: <span id="ideas"></span></p>
   <a class="send" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Avisarle a Pao por WhatsApp</a>
-  <p class="small"><button type="button" id="cancel" class="cancel" hidden>Cancelar el cambio</button></p>
+  <p class="thanks" id="thanks">¡Gracias! Cuando Pao lo apunte, aparece en la lista para todos.</p>
+  <p class="small"><button type="button" id="cancel" class="cancel" hidden>Cancelar</button></p>
   <p class="small">300 645 1663</p>
 </section>
 
@@ -133,7 +136,10 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 function render() {
   const m = new Map();
   for (const r of rows) { if (!m.has(r.f)) m.set(r.f, []); m.get(r.f).push(r.q + (/por confirmar/i.test(r.e || '') ? ' (por confirmar)' : '')); }
-  $('list').innerHTML = m.size ? [...m].map(([f, it], i) => `<div class="row reveal${known && !known.has(f + '|' + it.join()) ? ' fresh' : ''}" style="--d:${Math.min(i, 8) * .07}s"><b>${esc(f)}</b><p>${esc(sentence(it))}</p><button type="button" class="edit" data-f="${esc(f)}" aria-label="Cambiar lo que lleva ${esc(f)}">Cambiar</button></div>`).join('') : '<p class="intro">Todavía nadie ha dicho.</p>';
+  const low = x => x.toLowerCase();
+  pend = pend.filter(p => !rows.some(r => low(r.f) === low(p.f) && low(p.q).includes(low(r.q))) && Date.now() - p.t < 6 * 3600e3); savePend();
+  const pendHtml = pend.map(p => `<div class="row mine"><b>${esc(p.f)}</b><p>${esc(p.q)}</p><span class="tag">Enviado a Pao, lo agrega en un momento</span></div>`).join('');
+  $('list').innerHTML = pendHtml + (m.size ? [...m].map(([f, it], i) => `<div class="row reveal${known && !known.has(f + '|' + it.join()) ? ' fresh' : ''}" style="--d:${Math.min(i, 8) * .07}s"><b>${esc(f)}</b><p>${esc(sentence(it))}</p><button type="button" class="edit" data-f="${esc(f)}" aria-label="Editar lo que lleva ${esc(f)}">Editar</button></div>`).join('') : (pend.length ? '' : '<p class="intro">Todavía nadie ha dicho.</p>'));
   known = new Set([...m].map(([f, it]) => f + '|' + it.join()));
   $('fams').innerHTML = [...m.keys()].map(f => `<option value="${esc(f)}">`).join('');
   document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
@@ -158,6 +164,8 @@ async function load() {
   } catch (e) {}
 }
 let editing = '';
+let pend = []; try { pend = JSON.parse(localStorage.getItem('cf-pend') || '[]'); } catch (e) {}
+const savePend = () => { try { localStorage.setItem('cf-pend', JSON.stringify(pend)); } catch (e) {} };
 function upd() {
   const f = $('fam').value.trim(), q = $('que').value.trim(), ok = f && q;
   $('send').setAttribute('aria-disabled', ok ? 'false' : 'true');
@@ -173,9 +181,9 @@ $('ideas').addEventListener('click', e => {
 function setEdit(f) {
   editing = f;
   $('traes').classList.toggle('editing', !!f);
-  $('fTitle').textContent = f ? 'Cambiar lo de ' + f : '¿Y ustedes qué traen?';
+  $('fTitle').textContent = f ? 'Editar lo de ' + f : '¿Y ustedes qué traen?';
   $('fLead').textContent = f ? 'Escriban cómo queda ahora lo que van a traer. Pao recibe el cambio por WhatsApp y lo corrige en la lista.' : 'Escriban su familia y lo que van a traer, y le llega el mensaje a Pao por WhatsApp.';
-  $('send').textContent = f ? 'Enviarle el cambio a Pao' : 'Avisarle a Pao por WhatsApp';
+  $('send').textContent = f ? 'Enviarle a Pao lo que cambió' : 'Avisarle a Pao por WhatsApp';
   $('cancel').hidden = !f;
 }
 $('list').addEventListener('click', e => {
@@ -184,6 +192,11 @@ $('list').addEventListener('click', e => {
   setEdit(f); $('fam').value = f; $('que').value = sentence(items); upd();
   $('traes').scrollIntoView({behavior: 'smooth', block: 'start'});
   setTimeout(() => { const q = $('que'); q.focus({preventScroll: true}); q.setSelectionRange(q.value.length, q.value.length); }, 650);
+});
+$('send').addEventListener('click', () => {
+  const f = $('fam').value.trim(), q = $('que').value.trim(); if (!f || !q) return;
+  pend = pend.filter(p => p.f.toLowerCase() !== f.toLowerCase()); pend.push({f, q, t: Date.now()}); savePend();
+  setTimeout(() => { setEdit(''); $('fam').value = ''; $('que').value = ''; upd(); render(); $('thanks').classList.add('on'); }, 400);
 });
 $('cancel').onclick = () => { setEdit(''); $('fam').value = ''; $('que').value = ''; upd(); };
 $('fam').addEventListener('input', upd); $('que').addEventListener('input', upd);
